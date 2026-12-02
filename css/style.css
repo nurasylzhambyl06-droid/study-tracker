@@ -1,0 +1,348 @@
+/* =========================
+   Study Tracker — base styles
+   Edit this file to customize the design.
+   ========================= */
+
+:root {
+  --page-bg: #111111;
+  --panel-bg: #202020;
+  --card-bg: #101010;
+  --input-bg: #242424;
+  --border: #3a3a3a;
+  --text: #f1f1f1;
+  --muted: #a9a9a9;
+  --accent: #3569bd;
+  --accent-hover: #4279d2;
+  --danger: #a7a7a7;
+  --radius: 13px;
+  --font: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 28px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: var(--font);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app {
+  width: min(100%, 770px);
+  padding: 20px 16px 17px;
+  background: var(--panel-bg);
+  border: 1px solid #414141;
+  border-radius: 17px;
+  box-shadow: 0 14px 40px rgb(0 0 0 / 18%);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 13px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.25px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.date {
+  margin: 6px 0 0;
+  color: #c1c1c1;
+  font-size: 13px;
+}
+
+.header-icon {
+  width: 37px;
+  height: 37px;
+  color: #c9c9c9;
+  flex: 0 0 auto;
+}
+
+.header-icon svg,
+.algorithm-icon svg,
+.delete-button svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.stat-card {
+  min-height: 70px;
+  padding: 10px 9px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--card-bg);
+  border-radius: 9px;
+}
+
+.stat-label {
+  color: #c9c9c9;
+  font-size: 13px;
+}
+
+.stat-value {
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.session-form {
+  display: grid;
+  gap: 7px;
+}
+
+.field {
+  display: grid;
+  gap: 5px;
+}
+
+.field label {
+  color: #d0d0d0;
+  font-size: 13px;
+}
+
+.field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  color: var(--text);
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.field input::placeholder {
+  color: #858585;
+}
+
+.field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(53 105 189 / 18%);
+}
+
+.add-button {
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.add-button:hover {
+  background: var(--accent-hover);
+}
+
+.add-button:active {
+  transform: translateY(1px);
+}
+
+.add-button span {
+  font-size: 17px;
+  vertical-align: -1px;
+}
+
+.sessions-section {
+  margin-top: 18px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 7px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.session-count {
+  color: #888;
+  font-size: 11px;
+}
+
+.session-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.session-item {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 1px;
+}
+
+.subject-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--card-bg);
+  color: #e5e5e5;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.algorithm-icon {
+  padding: 9px;
+}
+
+.session-subject {
+  min-width: 0;
+  flex: 1;
+  color: #e7e7e7;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.session-duration {
+  color: #c7c7c7;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.delete-button {
+  width: 28px;
+  height: 32px;
+  padding: 7px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--danger);
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  color: #ffffff;
+  background: #333333;
+}
+
+.empty-state {
+  margin: 14px 0 4px;
+  padding: 16px;
+  border: 1px dashed #4a4a4a;
+  border-radius: 9px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+.app-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px solid #343434;
+  color: #858585;
+  font-size: 11px;
+}
+
+.app-footer p {
+  margin: 0;
+}
+
+.footer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #5d8cce;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 12px 9px;
+  }
+
+  .app {
+    padding: 17px 12px 14px;
+    border-radius: 13px;
+  }
+
+  .stats-grid {
+    gap: 7px;
+  }
+
+  .stat-card {
+    min-height: 66px;
+    padding: 9px 7px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+  }
+
+  .stat-value {
+    font-size: 17px;
+  }
+
+  .session-duration {
+    font-size: 12px;
+  }
+}
