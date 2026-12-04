@@ -121,6 +121,102 @@ h1 {
   font-weight: 700;
 }
 
+.timer-section,
+.quote-section {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.timer-section h2,
+.quote-section h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#timer-display {
+  font-size: clamp(32px, 6vw, 42px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.timer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.timer-controls button,
+#new-quote {
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.timer-controls button:hover,
+#new-quote:hover:enabled {
+  background: var(--border);
+}
+
+.timer-controls #start-timer {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+
+.timer-controls #start-timer:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.timer-controls button:focus-visible,
+#new-quote:focus-visible {
+  outline: 2px solid var(--accent-hover);
+  outline-offset: 2px;
+}
+
+#quote-text,
+#quote-author {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#quote-text {
+  max-width: 65ch;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#quote-author {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#quote-author:empty {
+  display: none;
+}
+
+#new-quote {
+  justify-self: start;
+}
+
+#new-quote:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
 .session-form {
   display: grid;
   gap: 7px;
@@ -340,6 +436,15 @@ h1 {
 
   .stat-value {
     font-size: 17px;
+  }
+
+  .timer-section,
+  .quote-section {
+    padding: 12px;
+  }
+
+  .timer-controls button {
+    flex: 1 1 auto;
   }
 
   .session-duration {
